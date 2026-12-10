@@ -1105,7 +1105,7 @@ namespace osu.Game
             if (API is APIAccess api)
                 api.PostNotification = n => Notifications.Post(n);
 
-            ScreenFooter.BackReceptor backReceptor;
+            ScreenFooter.InputReceptor inputReceptor;
 
             Dependencies.CacheAs(idleTracker = new GameIdleTracker(6000));
 
@@ -1134,7 +1134,7 @@ namespace osu.Game
                             Origin = Anchor.Centre,
                             Children = new Drawable[]
                             {
-                                backReceptor = new ScreenFooter.BackReceptor(),
+                                inputReceptor = new ScreenFooter.InputReceptor(),
                                 ScreenStack = new OsuScreenStack { RelativeSizeAxes = Axes.Both },
                                 logoContainer = new Container { RelativeSizeAxes = Axes.Both },
                                 // TODO: what is this? why is this?
@@ -1149,7 +1149,7 @@ namespace osu.Game
                                     // Ensure the footer is displayed above any content and/or overlays.
                                     Depth = -1,
                                     RelativeSizeAxes = Axes.Both,
-                                    Child = screenStackFooter = new ScreenStackFooter(ScreenStack, backReceptor)
+                                    Child = screenStackFooter = new ScreenStackFooter(ScreenStack, inputReceptor)
                                     {
                                         // TODO: this is really really weird and should not exist.
                                         RequestLogoInFront = inFront => ScreenContainer.ChangeChildDepth(logoContainer, inFront ? float.MinValue : 0),
