@@ -96,6 +96,8 @@ namespace osu.Game.Configuration
 
             SetDefault(OsuSetting.ShowOnlineExplicitContent, false);
 
+            SetDefault(OsuSetting.CustomAPIConnectionHost, string.Empty);
+
             SetDefault(OsuSetting.NotifyOnUsernameMentioned, true);
             SetDefault(OsuSetting.NotifyOnPrivateMessage, true);
             SetDefault(OsuSetting.NotifyOnFriendPresenceChange, true);
@@ -487,6 +489,12 @@ namespace osu.Game.Configuration
         /// Blocks private messages, multiplayer room invites, and duel requests from people not on the user's friends list.
         /// </summary>
         PMFriendsOnly,
+
+        /// <summary>
+        /// A custom host for the osu! API backend. When set, the client connects to this host instead of the official osu! servers.
+        /// </summary>
+        CustomAPIConnectionHost,
+
         HitsoundVolume,
     }
 }

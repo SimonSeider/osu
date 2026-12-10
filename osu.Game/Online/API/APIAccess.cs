@@ -180,6 +180,15 @@ namespace osu.Game.Online.API
         {
             while (!cancellationToken.IsCancellationRequested)
             {
+                // This fork only supports custom servers. If no custom API host is configured,
+                // stay offline and never attempt any network requests to official servers.
+                if (string.IsNullOrEmpty(Endpoints.APIUrl))
+                {
+                    state.Value = APIState.Offline;
+                    Thread.Sleep(500);
+                    continue;
+                }
+
                 if (state.Value == APIState.Failing)
                 {
                     log.Add($@"{nameof(APIAccess)} is in a failing state, waiting a bit before we try again...");

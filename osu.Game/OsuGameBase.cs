@@ -105,10 +105,37 @@ namespace osu.Game
         /// </summary>
         private const double global_track_volume_adjust = 0.8;
 
-        public virtual bool UseDevelopmentServer => DebugUtils.IsDebugBuild;
+        public virtual bool UseDevelopmentServer => !IsDeployedBuild && DebugUtils.IsDebugBuild;
 
-        public virtual EndpointConfiguration CreateEndpoints() =>
-            UseDevelopmentServer ? new DevelopmentEndpointConfiguration() : new ProductionEndpointConfiguration();
+        public virtual EndpointConfiguration CreateEndpoints()
+        {
+            // Allow connecting to a custom osu! API backend instead of the official servers.
+            // The custom host is applied to all online endpoints derived from the API URL.
+            string customHost = LocalConfig?.GetBindable<string>(OsuSetting.CustomAPIConnectionHost).Value;
+
+            // This fork only supports custom servers. If no custom host is configured,
+            // return an empty configuration so the client cannot connect to official servers.
+            if (string.IsNullOrWhiteSpace(customHost))
+                return new EndpointConfiguration();
+
+            EndpointConfiguration endpoints = UseDevelopmentServer
+                ? new DevelopmentEndpointConfiguration()
+                : new ProductionEndpointConfiguration();
+
+            string host = customHost.TrimEnd('/');
+
+            if (!host.Contains(@"://"))
+                host = @"https://" + host;
+
+            endpoints.APIUrl = host;
+            endpoints.WebsiteUrl = host;
+            endpoints.SpectatorUrl = $@"{host}/signalr/spectator";
+            endpoints.MultiplayerUrl = $@"{host}/signalr/multiplayer";
+            endpoints.MetadataUrl = $@"{host}/signalr/metadata";
+            endpoints.BeatmapSubmissionServiceUrl = $@"{host}/beatmap-submission";
+
+            return endpoints;
+        }
 
         protected override OnlineStore CreateOnlineStore() => new TrustedDomainOnlineStore();
 

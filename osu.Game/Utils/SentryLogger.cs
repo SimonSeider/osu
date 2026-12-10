@@ -54,7 +54,13 @@ namespace osu.Game.Utils
             if (DebugUtils.IsNUnitRunning)
                 return;
 
-            if (!game.IsDeployedBuild || !game.CreateEndpoints().WebsiteUrl.EndsWith(@".ppy.sh", StringComparison.Ordinal))
+            // Sentry error reporting is only enabled for official osu! builds.
+            // This is an unofficial fork - we do not want crash reports or error logs
+            // sent to the official osu! dev team.
+            if (!game.CreateEndpoints().WebsiteUrl.EndsWith(@".ppy.sh", StringComparison.Ordinal))
+                return;
+
+            if (!game.IsDeployedBuild)
                 return;
 
             sentrySession = SentrySdk.Init(options =>

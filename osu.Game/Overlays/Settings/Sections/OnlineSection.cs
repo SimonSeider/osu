@@ -26,6 +26,7 @@ namespace osu.Game.Overlays.Settings.Sections
             {
                 new ContentDownloadSettings(),
                 new AlertsAndPrivacySettings(),
+                new APISettings(),
             };
 
             if (RuntimeInfo.IsDesktop)

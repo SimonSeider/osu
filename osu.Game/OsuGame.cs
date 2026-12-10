@@ -56,6 +56,7 @@ using osu.Game.Online.Leaderboards;
 using osu.Game.Online.Rooms;
 using osu.Game.Overlays;
 using osu.Game.Overlays.BeatmapListing;
+using osu.Game.Overlays.Dialog;
 using osu.Game.Overlays.Mods;
 using osu.Game.Overlays.Music;
 using osu.Game.Overlays.Notifications;
@@ -63,6 +64,7 @@ using osu.Game.Overlays.OSD;
 using osu.Game.Overlays.SkinEditor;
 using osu.Game.Overlays.Toolbar;
 using osu.Game.Overlays.Volume;
+using osu.Game.Overlays.Settings.Sections;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Scoring;
 using osu.Game.Scoring.Legacy;
@@ -344,6 +346,16 @@ namespace osu.Game
             ScreenFooter.ActiveOverlay?.Hide();
 
             if (hideToolbar) Toolbar.Hide();
+        }
+
+        /// <summary>
+        /// Shows the settings overlay and navigates to the Online (API Connection) section.
+        /// Used by the unofficial fork startup dialog.
+        /// </summary>
+        public void ShowSettingsAtOnlineSection()
+        {
+            Settings.Show();
+            Settings.ShowAtControl<OnlineSection>();
         }
 
         protected override UserInputManager CreateUserInputManager()
@@ -1258,6 +1270,10 @@ namespace osu.Game
             loadComponentSingleFile(new AccountCreationOverlay(), topMostOverlayContent.Add, true);
             loadComponentSingleFile<IDialogOverlay>(dialogOverlay = new DialogOverlay(), topMostOverlayContent.Add, true);
             loadComponentSingleFile(new MedalOverlay(), topMostOverlayContent.Add);
+
+            // Show the unofficial fork notice on every startup. This blocks until the user
+            // acknowledges or opens the API connection settings.
+            dialogOverlay.Push(new UnofficialForkDialog(ShowSettingsAtOnlineSection));
 
             loadComponentSingleFile(new BackgroundDataStoreProcessor(), Add);
             loadComponentSingleFile<BeatmapStore>(detachedBeatmapStore = new RealmDetachedBeatmapStore(), Add, true);

@@ -145,6 +145,26 @@ and {1} other operation(s).", ongoingOperationsText, count);
         /// </summary>
         public static LocalisableString ConfirmExitMultiplayerMatchBodyText => new TranslatableString(getKey(@"confirm_exit_multiplayer_match_body_text"), @"Are you sure you want to leave this multiplayer match?");
 
+        /// <summary>
+        /// "Unofficial Fork of osu!"
+        /// </summary>
+        public static LocalisableString UnofficialForkHeaderText => new TranslatableString(getKey(@"unofficial_fork_header_text"), @"Unofficial Fork of osu!");
+
+        /// <summary>
+        /// "This is an unofficial fork of osu! which lets you play on custom servers. Since this is a modified client you can only play on custom servers. Before continuing, make sure you entered a valid instance."
+        /// </summary>
+        public static LocalisableString UnofficialForkBodyText => new TranslatableString(getKey(@"unofficial_fork_body_text"), @"This is an unofficial fork of osu! which lets you play on custom servers. Since this is a modified client you can only play on custom servers. Before continuing, make sure you entered a valid instance.");
+
+        /// <summary>
+        /// "Okay"
+        /// </summary>
+        public static LocalisableString UnofficialForkOkayButton => new TranslatableString(getKey(@"unofficial_fork_okay_button"), @"Okay");
+
+        /// <summary>
+        /// "Show me the settings"
+        /// </summary>
+        public static LocalisableString UnofficialForkSettingsButton => new TranslatableString(getKey(@"unofficial_fork_settings_button"), @"Show me the settings");
+
         private static string getKey(string key) => $@"{prefix}:{key}";
     }
 }

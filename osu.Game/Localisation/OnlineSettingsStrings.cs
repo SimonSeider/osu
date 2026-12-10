@@ -94,6 +94,46 @@ namespace osu.Game.Localisation
         /// </summary>
         public static LocalisableString HideCountryFlags => new TranslatableString(getKey(@"hide_country_flags"), @"Hide all country flags");
 
+        /// <summary>
+        /// "API Connection"
+        /// </summary>
+        public static LocalisableString APIConnectionHeader => new TranslatableString(getKey(@"api_connection_header"), @"API Connection");
+
+        /// <summary>
+        /// "Custom API connection host"
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHost => new TranslatableString(getKey(@"custom_api_connection_host"), @"Custom API connection host");
+
+        /// <summary>
+        /// "The hostname of a custom osu! API backend to connect to instead of the official servers."
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHostHint => new TranslatableString(getKey(@"custom_api_connection_host_hint"), @"The hostname of a custom osu! API backend to connect to instead of the official servers.");
+
+        /// <summary>
+        /// "https://custom.api.example.com"
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHostPlaceholder => new TranslatableString(getKey(@"custom_api_connection_host_placeholder"), @"https://custom.api.example.com");
+
+        /// <summary>
+        /// "Changes to the API connection host require a game restart to take effect."
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHostRestartRequired => new TranslatableString(getKey(@"custom_api_connection_host_restart_required"), @"Changes to the API connection host require a game restart to take effect.");
+
+        /// <summary>
+        /// "Custom API connection host is reachable and responding."
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHostValid => new TranslatableString(getKey(@"custom_api_connection_host_valid"), @"Custom API connection host is reachable and responding.");
+
+        /// <summary>
+        /// "Custom API connection host is reachable but returned an unexpected response."
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHostReachableButUnexpected => new TranslatableString(getKey(@"custom_api_connection_host_reachable_but_unexpected"), @"Custom API connection host is reachable but returned an unexpected response.");
+
+        /// <summary>
+        /// "Custom API connection host could not be reached. Please check the address and try again."
+        /// </summary>
+        public static LocalisableString CustomAPIConnectionHostUnreachable => new TranslatableString(getKey(@"custom_api_connection_host_unreachable"), @"Custom API connection host could not be reached. Please check the address and try again.");
+
         private static string getKey(string key) => $@"{prefix}:{key}";
     }
 }
